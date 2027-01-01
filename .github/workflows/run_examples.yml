@@ -59,6 +59,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          if [ -z "${GEMINI_API_KEY}" ]; then
+            echo "Skipping examples because GEMINI_API_KEY is not configured."
+            exit 0
+          fi
+
           cd examples/getting_started
           for f in *.py; do
             if [ "$f" = "human_in_the_loop.py" ]; then
